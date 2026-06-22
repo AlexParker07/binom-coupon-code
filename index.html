@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binom Campaign ROI Tracker</title>
+  <meta name="description" content="A free interactive Binom campaign ROI tracker for affiliates and media buyers. Estimate profit, ROI, EPC, CPA, and save campaign snapshots in your browser." />
+  <style>
+    :root{
+      --bg:#0f172a; --card:#1e293b; --line:#334155;
+      --text:#f1f5f9; --muted:#94a3b8; --accent:#facc15; --accent-2:#16a34a;
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; font-family:Arial,Helvetica,sans-serif;
+      background:radial-gradient(1200px 600px at 50% -10%,#1b2740,transparent),var(--bg);
+      color:var(--text); display:flex; flex-direction:column; align-items:center; padding:24px;
+    }
+    h1{font-size:clamp(24px,5vw,38px); margin:32px 0 4px; text-align:center}
+    .sub{color:var(--muted); margin:0 0 28px; text-align:center; max-width:620px; line-height:1.5}
+    .wrap{width:100%; max-width:980px; display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .card{
+      background:var(--card); border:1px solid var(--line); border-radius:16px;
+      padding:24px; box-shadow:0 20px 40px rgba(0,0,0,.35);
+    }
+    label{display:block; font-size:13px; color:var(--muted); margin:14px 0 6px}
+    input{
+      width:100%; padding:13px 12px; border-radius:10px; border:1px solid var(--line);
+      background:#0f1a2e; color:var(--text); font-size:15px; outline:none;
+    }
+    input:focus{border-color:var(--accent)}
+    .stats{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px}
+    .stat{background:#0f1a2e; border:1px solid var(--line); border-radius:12px; padding:16px 12px}
+    .stat .label{font-size:13px; color:var(--muted); margin-bottom:6px}
+    .stat .value{font-size:28px; font-weight:700}
+    .profit.positive{color:#22c55e}
+    .profit.negative{color:var(--danger)}
+    button{
+      width:100%; padding:14px 20px; border:none; border-radius:10px; cursor:pointer;
+      font-size:16px; font-weight:700; color:#04210f; background:var(--accent-2);
+      transition:transform .05s ease, background .2s ease;
+    }
+    button:hover{background:#15803d}
+    button:active{transform:translateY(1px)}
+    .reset{margin-top:10px; background:transparent; color:var(--muted); font-weight:500; font-size:13px}
+    .reset:hover{background:transparent; color:var(--text)}
+    .hint{color:var(--muted); font-size:13px; line-height:1.5; margin:14px 0 0}
+    .cta{
+      display:block; margin:22px auto 0; width:100%; max-width:420px; text-decoration:none;
+      background:var(--accent); color:#0b0b0b; font-weight:700; text-align:center;
+      padding:14px 18px; border-radius:10px;
+    }
+    .cta:hover{filter:brightness(1.05)}
+    footer{color:var(--muted); font-size:12px; margin-top:28px; max-width:620px; text-align:center; line-height:1.5}
+    @media(max-width:800px){
+      .wrap{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 Binom Campaign ROI Tracker</h1>
+  <p class="sub">Estimate campaign profit before you scale. Enter spend, clicks, conversions, and revenue, then save your snapshot locally in this browser.</p>
+
+  <div class="wrap">
+    <div class="card">
+      <label for="campaign">Campaign name</label>
+      <input id="campaign" type="text" placeholder="Example: Push - Finance - Tier 2" />
+
+      <label for="spend">Ad spend ($)</label>
+      <input id="spend" type="number" min="0" step="0.01" placeholder="250" />
+
+      <label for="clicks">Clicks</label>
+      <input id="clicks" type="number" min="0" step="1" placeholder="10000" />
+
+      <label for="conversions">Conversions</label>
+      <input id="conversions" type="number" min="0" step="1" placeholder="80" />
+
+      <label for="revenue">Revenue ($)</label>
+      <input id="revenue" type="number" min="0" step="0.01" placeholder="420" />
+
+      <button id="saveBtn" style="margin-top:18px">Save campaign snapshot</button>
+      <button class="reset" id="resetBtn">Reset saved data</button>
+      <p class="hint">Your numbers are stored with localStorage only. Nothing is uploaded or shared.</p>
+    </div>
+
+    <div class="card">
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Profit</div>
+          <div class="value profit" id="profit">$0.00</div>
+        </div>
+        <div class="stat">
+          <div class="label">ROI</div>
+          <div class="value" id="roi">0%</div>
+        </div>
+        <div class="stat">
+          <div class="label">EPC</div>
+          <div class="value" id="epc">$0.000</div>
+        </div>
+        <div class="stat">
+          <div class="label">CPA</div>
+          <div class="value" id="cpa">$0.00</div>
+        </div>
+        <div class="stat">
+          <div class="label">CVR</div>
+          <div class="value" id="cvr">0%</div>
+        </div>
+        <div class="stat">
+          <div class="label">Last saved</div>
+          <div class="value" id="saved">-</div>
+        </div>
+      </div>
+      <p class="hint" id="summary">Add campaign numbers to see whether the funnel is ready to scale.</p>
+    </div>
+  </div>
+
+  <a class="cta" href="https://tinyurl.com/ybkk6t48" target="_blank" rel="noopener sponsored">
+    🎁 Get Binom: 40% OFF with AFFMAVEN →
+  </a>
+
+  <footer>
+    Built for affiliates comparing Binom campaign economics. This page contains an affiliate link — we may earn a commission at no extra cost to you. Not affiliated with or endorsed by Binom.
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fields = ["campaign", "spend", "clicks", "conversions", "revenue"];
+    const read = (key, fallback) => {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : value;
+    };
+
+    function money(value, digits = 2){
+      if (!isFinite(value)) return "$0.00";
+      return "$" + value.toFixed(digits);
+    }
+
+    function percent(value){
+      if (!isFinite(value)) return "0%";
+      return value.toFixed(1) + "%";
+    }
+
+    function getNumber(id){
+      return parseFloat($(id).value) || 0;
+    }
+
+    function calculate(){
+      const spend = getNumber("spend");
+      const clicks = getNumber("clicks");
+      const conversions = getNumber("conversions");
+      const revenue = getNumber("revenue");
+
+      const profit = revenue - spend;
+      const roi = spend > 0 ? (profit / spend) * 100 : 0;
+      const epc = clicks > 0 ? revenue / clicks : 0;
+      const cpa = conversions > 0 ? spend / conversions : 0;
+      const cvr = clicks > 0 ? (conversions / clicks) * 100 : 0;
+
+      $("profit").textContent = money(profit);
+      $("profit").classList.toggle("positive", profit >= 0);
+      $("profit").classList.toggle("negative", profit < 0);
+      $("roi").textContent = percent(roi);
+      $("epc").textContent = money(epc, 3);
+      $("cpa").textContent = money(cpa);
+      $("cvr").textContent = percent(cvr);
+
+      if (spend === 0 && revenue === 0 && clicks === 0) {
+        $("summary").textContent = "Add campaign numbers to see whether the funnel is ready to scale.";
+      } else if (profit > 0) {
+        $("summary").textContent = "Nice. This campaign is profitable on the current inputs. Check volume quality before scaling.";
+      } else if (profit === 0) {
+        $("summary").textContent = "Break-even. Improve EPC, conversion rate, or traffic cost before increasing spend.";
+      } else {
+        $("summary").textContent = "This campaign is losing money. Review targeting, landing pages, offers, and traffic source quality.";
+      }
+    }
+
+    function saveSnapshot(){
+      fields.forEach((field) => localStorage.setItem("binom_" + field, $(field).value));
+      const stamp = new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+      localStorage.setItem("binom_saved", stamp);
+      $("saved").textContent = stamp;
+      calculate();
+    }
+
+    function resetAll(){
+      if (!confirm("Reset saved Binom campaign data?")) return;
+      fields.forEach((field) => {
+        localStorage.removeItem("binom_" + field);
+        $(field).value = "";
+      });
+      localStorage.removeItem("binom_saved");
+      $("saved").textContent = "-";
+      calculate();
+    }
+
+    fields.forEach((field) => {
+      $(field).value = read("binom_" + field, "");
+      $(field).addEventListener("input", calculate);
+    });
+
+    $("saved").textContent = read("binom_saved", "-");
+    $("saveBtn").addEventListener("click", saveSnapshot);
+    $("resetBtn").addEventListener("click", resetAll);
+    calculate();
+  </script>
+</body>
+</html>
